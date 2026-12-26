@@ -1,0 +1,219 @@
+% ctgu_teal_theme.sty — 三峡大学极简深海青蓝 Beamer 样式包
+% 说明：本文件仅负责全局版式与配色，使用时只需修改 main.tex 即可。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ctgu_teal_theme}[2026/12/25 CTGU Minimal Deep Teal Beamer Theme v3]
+
+% ====================
+% 1. 编译器检查与跨平台中文支持（防新手误用 pdfLaTeX）
+% ====================
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{ctgu_teal_theme}{%
+    请将编译器切换为 XeLaTeX 或 LuaLaTeX%
+  }{%
+    Overleaf: 左上角 Menu -> Compiler -> XeLaTeX；%
+    TeXstudio: 选项 -> 设置 -> 构建 -> 默认编译器选择 XeLaTeX。%
+  }
+\fi
+\ifXeTeX
+  \usepackage[UTF8]{ctex}
+\else
+  \usepackage{fontspec}
+  \usepackage{babel}
+  \babelprovide[import, main]{chinese}
+  \babelfont{rm}{Noto Serif CJK SC}
+  \babelfont{sf}{Noto Sans CJK SC}
+  \babelfont{tt}{Noto Sans Mono CJK SC}
+\fi
+
+% ====================
+% 2. 主题与配色（原版 Madrid + whale 立体阴影 + 深海青蓝主色 + 原版深红 alertblock）
+% ====================
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% 默认主色：深海青蓝 RGB(1, 115, 128)（#017380），可在 main.tex 用 \setthemecolor{R,G,B} 覆盖
+\definecolor{maincolor}{RGB}{1, 115, 128}
+\newcommand{\setthemecolor}[1]{\definecolor{maincolor}{RGB}{#1}}
+
+\setbeamercolor{normal text}{fg=black, bg=white}
+\setbeamercolor{structure}{fg=maincolor}
+\setbeamercolor{palette primary}{bg=maincolor, fg=white}             % 标题栏、页脚右侧
+\setbeamercolor{palette secondary}{bg=maincolor!75!black, fg=white}  % 页脚中部
+\setbeamercolor{palette tertiary}{bg=maincolor!90!black, fg=white}   % 页脚左侧
+\setbeamercolor{titlelike}{bg=maincolor, fg=white}                   % 封面/尾页大标题卡
+\setbeamercolor{frametitle}{bg=maincolor, fg=white}                  % 正文顶部标题栏
+\setbeamercolor{block title}{bg=maincolor, fg=white}                 % 普通文本框标题
+\setbeamercolor{block body}{bg=maincolor!10, fg=black}               % 普通文本框内容（10% 浅底）
+\setbeamercolor{itemize item}{fg=maincolor}                          % 默认立体圆球
+\setbeamercolor{itemize subitem}{fg=maincolor!80!black}
+\setbeamercolor{enumerate item}{fg=maincolor}                        % 默认编号球
+
+\colorlet{pieDone}{white}
+\colorlet{pieTodo}{maincolor!55!black}
+\colorlet{pieRing}{white}
+
+% ====================
+% 3. 常用宏包与表格列型（供 main.tex 直接使用）
+% ====================
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage{booktabs, tabularx, array, ragged2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+
+% 表格列型：Y（自动拉宽左对齐）、C{宽度}（定宽居中）、L{宽度}（定宽左对齐）
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+
+\graphicspath{{figs/}{./}}
+
+% ====================
+% 4. 提供给 main.tex 的自定义接口命令（均有默认值，新手无需改动）
+% ====================
+\makeatletter
+\newcommand{\ctgu@advisor}{}
+\newcommand{\ctgu@major}{}
+\newcommand{\ctgu@logo}{ctgu_logo.png}
+\newcommand{\ctgu@authorlabel}{报告人：}
+\newcommand{\ctgu@advisorlabel}{指导教师：}
+\newcommand{\ctgu@majorlabel}{专业：}
+
+% 信息字段（留空则自动隐藏对应项）
+\newcommand{\advisor}[1]{\def\ctgu@advisor{#1}}
+\newcommand{\major}[1]{\def\ctgu@major{#1}}
+\newcommand{\coverlogo}[1]{\def\ctgu@logo{#1}}
+
+% 可选标签前缀（用于答辩/中期/组会/英文汇报切换，传空 {} 则隐藏前缀）
+\newcommand{\authorlabel}[1]{\def\ctgu@authorlabel{#1}}
+\newcommand{\advisorlabel}[1]{\def\ctgu@advisorlabel{#1}}
+\newcommand{\majorlabel}[1]{\def\ctgu@majorlabel{#1}}
+
+% ====================
+% 5. 底栏：三段深浅渐变 + 章节进度饼图（自动兼容空学院名）
+% ====================
+\newcommand{\ctgu@pie}{%
+  \ifnum\value{section}>0%
+    \pgfmathtruncatemacro{\secTot}{max(1,\insertsectionendpage-\insertsectionstartpage+1)}%
+    \pgfmathtruncatemacro{\secIdx}{max(1,\insertframenumber-\insertsectionstartpage+1)}%
+    \pgfmathsetmacro{\secAngle}{min(360, max(0, 360*\secIdx/\secTot))}%
+    \begin{tikzpicture}[baseline=-0.65ex]
+      \fill[pieTodo] (0,0) circle (3.1pt);
+      \ifdim\secAngle pt<359.9pt
+        \fill[pieDone] (0,0) -- (90:3.1pt) arc (90:{90-\secAngle}:3.1pt) -- cycle;
+      \else
+        \fill[pieDone] (0,0) circle (3.1pt);
+      \fi
+      \draw[pieRing, line width=0.45pt] (0,0) circle (3.1pt);
+    \end{tikzpicture}%
+    \hspace*{0.45em}%
+  \fi%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.3ex,dp=1ex,center]{palette tertiary}%
+      \usebeamerfont{author in head/foot}%
+      \insertshortauthor%
+      \ifx\insertshortinstitute\@empty\else（\insertshortinstitute）\fi%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.32\paperwidth,ht=2.3ex,dp=1ex,center]{palette secondary}%
+      \usebeamerfont{title in head/foot}%
+      \ifx\insertsectionhead\@empty%
+        \insertshorttitle%
+      \else%
+        \insertsectionhead%
+        \ifx\insertsubsectionhead\@empty\else~/~\insertsubsectionhead\fi%
+      \fi%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.32\paperwidth,ht=2.3ex,dp=1ex,right]{palette primary}%
+      \usebeamerfont{date in head/foot}%
+      \insertshortdate{}%
+      \hspace*{0.75em}\ctgu@pie%
+      \insertframenumber{} / \inserttotalframenumber\hspace*{1.6ex}%
+    \end{beamercolorbox}%
+  }\vskip0pt%
+}
+
+% ====================
+% 6. 封面页模板（居中圆角阴影标题卡 + 自动判空信息行 + 校徽）
+% ====================
+\setbeamertemplate{title page}{%
+  \vbox{}
+  \vfill
+  \begin{centering}
+    \makebox[\textwidth][c]{%
+      \begin{beamercolorbox}[sep=10pt,center,shadow=true,rounded=true,wd=0.92\textwidth]{title}
+        {\Large\bfseries\inserttitle\par}
+        \ifx\insertsubtitle\@empty\else
+          \vspace{6pt}
+          {\small\insertsubtitle\par}
+        \fi
+      \end{beamercolorbox}%
+    }\par
+    \vspace{16pt}
+    \ifx\insertauthor\@empty\else
+      {\normalsize \ctgu@authorlabel\insertauthor\par}
+      \vspace{5pt}
+    \fi
+    \ifx\ctgu@advisor\@empty
+      \ifx\ctgu@major\@empty\else
+        {\small \ctgu@majorlabel\ctgu@major\par}
+        \vspace{4pt}
+      \fi
+    \else
+      \ifx\ctgu@major\@empty
+        {\small \ctgu@advisorlabel\ctgu@advisor\par}
+        \vspace{4pt}
+      \else
+        {\small \ctgu@advisorlabel\ctgu@advisor\quad|\quad \ctgu@majorlabel\ctgu@major\par}
+        \vspace{4pt}
+      \fi
+    \fi
+    \ifx\insertinstitute\@empty\else
+      {\footnotesize \insertinstitute\par}
+      \vspace{8pt}
+    \fi
+    \ifx\insertdate\@empty\else
+      {\small \insertdate\par}
+      \vspace{10pt}
+    \fi
+    \ifx\ctgu@logo\@empty\else
+      \includegraphics[height=1.5cm]{\ctgu@logo}\par
+    \fi
+  \end{centering}
+  \vfill
+}
+
+% ====================
+% 7. 致谢尾页命令：\makethanks{主标语}{副标语}
+% ====================
+\newcommand{\makethanks}[2]{%
+  \vbox{}
+  \vfill
+  \begin{centering}
+    \makebox[\textwidth][c]{%
+      \begin{beamercolorbox}[sep=14pt,center,shadow=true,rounded=true,wd=0.88\textwidth]{title}
+        {\LARGE\bfseries #1\par}
+        \if\relax\detokenize{#2}\relax\else
+          \vspace{8pt}
+          {\normalsize #2\par}
+        \fi
+      \end{beamercolorbox}%
+    }\par
+    \vspace{20pt}
+    {\normalsize \ctgu@authorlabel\insertshortauthor%
+      \ifx\ctgu@advisor\@empty\else\quad|\quad \ctgu@advisorlabel\ctgu@advisor\fi\par}
+    \vspace{6pt}
+    {\small \insertinstitute\quad\insertdate\par}
+    \ifx\ctgu@logo\@empty\else
+      \vspace{12pt}
+      \includegraphics[height=1.35cm]{\ctgu@logo}\par
+    \fi
+  \end{centering}
+  \vfill
+}
+\makeatother
+
+\endinput

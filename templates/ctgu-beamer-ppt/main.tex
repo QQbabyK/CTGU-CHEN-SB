@@ -1,0 +1,128 @@
+% ==============================================================================
+% 三峡大学极简深海青蓝 Beamer PPT 模板（通用新手友好版）
+% 【使用说明】
+%   1. 编译器请选择 XeLaTeX（Overleaf: 左上角 Menu -> Compiler -> XeLaTeX）。
+%   2. 所有内容与场景切换均只需修改本文件（main.tex），无需改动 ctgu_teal_theme.sty。
+%   3. 建议连续编译 2 次，页脚总页数与章节进度饼图即可正确更新。
+%
+% 【本模板自带的自定义命令速查】
+%   - \advisor{导师姓名}        ：封面与尾页显示指导教师（留空或删除则自动隐藏）
+%   - \major{专业名称}          ：封面显示专业（留空或删除则自动隐藏）
+%   - \coverlogo{图片名}        ：更换封面/尾页校徽（默认 ctgu_logo.png，写 {} 可隐藏）
+%   - \authorlabel{前缀}        ：修改“报告人：”前缀（如答辩改“答辩人：”，英文改“Presenter: ”）
+%   - \advisorlabel{前缀}       ：修改“指导教师：”前缀（如改“导师：”或“Advisor: ”）
+%   - \majorlabel{前缀}         ：修改“专业：”前缀（如改“研究方向：”或“Major: ”）
+%   - \setthemecolor{R,G,B}     ：如需更换全局主题色，填入 RGB 数值（默认 1,115,128）
+%   - \makethanks{大字}{小字}   ：一键生成居中圆角阴影致谢尾页
+%   - 表格列型 Y / C{宽} / L{宽}：用于 tabularx 三线表（自动宽左对齐 / 定宽居中 / 定宽左对齐）
+% ==============================================================================
+
+\documentclass{beamer}
+\usepackage{ctgu_teal_theme}
+
+% ==================== 【1. 基本信息（只需修改这里）】 ====================
+\title[页脚短标题]{在此填写你的报告完整标题\\（较长标题可用双反斜杠手动换行）}
+\subtitle{硕士研究生学位论文开题报告}                    % 副标题（留空 {} 自动隐藏）
+\author[张三]{张三（学号）}                             % [页脚简称]{封面全称}
+\advisor{导师姓名 教授}                                 % 【自定义命令】指导教师（可选）
+\major{专业名称（专业代码）}                             % 【自定义命令】专业名称（可选）
+\institute[三峡大学土木与建筑学院]{三峡大学土木与建筑学院} % [页脚学院]{封面学院}
+\date{\today}                                           % 日期（可改为固定日期，如 2026年12月25日）
+
+% ==================== 【2. 进阶可选设置（答辩/组会/英文汇报时取消行首 % 即可）】 ====================
+% \authorlabel{答辩人：}                                % 封面与尾页同步改为“答辩人：”（写 {} 则不显示前缀）
+% \advisorlabel{导师：}                                 % 修改导师前缀
+% \majorlabel{研究方向：}                               % 修改专业前缀
+% \coverlogo{}                                          % 留空可隐藏封面与尾页校徽
+% \setthemecolor{1, 115, 128}                           % 修改全局主色 RGB
+
+\begin{document}
+
+% ==================== 封面页 ====================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==================== 目录页 ====================
+\begin{frame}{目录}
+  \tableofcontents
+\end{frame}
+
+% ==================== 第1章：列表与文本框示例 ====================
+\section{研究背景}
+
+\begin{frame}{列表与高亮框示例}
+  \begin{itemize}
+    \item \textbf{要点一：} 普通无序列表会自动使用深海青蓝立体圆球。
+    \item \textbf{要点二：} 需要突出重点时，可用下方的青蓝框（\texttt{block}）或深红警示框（\texttt{alertblock}）。
+  \end{itemize}
+
+  \vspace{6pt}
+  \begin{block}{核心结论（深海青蓝文本框）}
+    用于展示方法优势、阶段小结或核心结论（原版圆角立体阴影 + 10\% 浅底色）。
+  \end{block}
+
+  \vspace{4pt}
+  \begin{alertblock}{核心难点（原版深红警示框）}
+    用于强调研究瓶颈、关键痛点或注意事项，保留 Madrid + whale 原版深红样式。
+  \end{alertblock}
+\end{frame}
+
+% ==================== 第2章：双栏图文示例 ====================
+\section{研究内容}
+
+\begin{frame}{左右双栏图文示例}
+  \begin{columns}[c,onlytextwidth]
+    % 左栏：文字
+    \begin{column}{0.52\textwidth}
+      \textbf{插图使用要点：}\par\vspace{4pt}
+      \begin{enumerate}
+        \item \textbf{图片路径：} 把图片放进 \texttt{figs/} 文件夹即可直接写文件名引用。
+        \item \textbf{支持格式：} 推荐放 \texttt{.png}、\texttt{.jpg} 或 \texttt{.pdf} 矢量图。
+        \item \textbf{比例缩放：} 加上 \texttt{keepaspectratio} 可防止图片拉伸变形。
+      \end{enumerate}
+    \end{column}
+    % 右栏：图片示例（这里暂用校徽占位，替换为你的实验/示意图即可）
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[width=0.65\linewidth,keepaspectratio]{ctgu_logo.png}\\[4pt]
+      {\scriptsize\color{black!75} 图注示例：替换为你的研究示意图}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== 第3章：三线表与公式示例 ====================
+\section{表格与公式}
+
+\begin{frame}{标准三线表与公式示例}
+  % 三线表：使用了自定义列型 L{宽度}（定宽左对齐）、C{宽度}（定宽居中）、Y（自动填满剩余宽度）
+  \begingroup
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\textwidth}{L{2.5cm} C{2.6cm} Y}
+    \toprule
+    \textbf{方法名称} & \textbf{主要特点} & \textbf{适用场景说明} \\
+    \midrule
+    传统有限元 & 商业软件成熟 & 规则网格建模方便，局部加密过渡自由度较大 \\
+    比例边界有限元 & 仅离散边界 & 支持任意多边形/多面体，适合裂纹与无限域问题 \\
+    \bottomrule
+  \end{tabularx}
+  \endgroup
+
+  \vspace{8pt}
+  % 公式示例（放进原生 block 中更醒目，也可直接写 \begin{equation}）
+  \begin{block}{核心控制方程示例}
+    \vspace{-4pt}
+    \begin{align*}
+      \mathbf{M}\ddot{\mathbf{u}}(t) + \mathbf{C}\dot{\mathbf{u}}(t) + \mathbf{K}\mathbf{u}(t) &= \mathbf{f}(t)
+    \end{align*}
+    \vspace{-6pt}
+  \end{block}
+\end{frame}
+
+% ==================== 致谢尾页（使用自定义 \makethanks 命令） ====================
+\begin{frame}[plain]
+  \makethanks{敬请各位老师批评指正！}{汇报完毕，谢谢聆听！}
+\end{frame}
+
+\end{document}
