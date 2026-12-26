@@ -7,9 +7,18 @@
 ```text
 CTGU-CHEN-SB/
 ├── README.md
-└── skills/
-    └── academic-figure-style-workflow/
-        └── SKILL.md
+├── skills/
+│   ├── academic-figure-style-workflow/
+│   │   └── SKILL.md
+│   └── ctgu-beamer-ppt/
+│       └── SKILL.md
+└── templates/
+    └── ctgu-beamer-ppt/
+        ├── README.md
+        ├── main.tex
+        ├── ctgu_teal_theme.sty
+        └── figs/
+            └── ctgu_logo.png
 ```
 
 ## 当前技能清单
@@ -17,6 +26,7 @@ CTGU-CHEN-SB/
 | 技能名称 | 目录 | 说明 |
 | :--- | :--- | :--- |
 | `academic-figure-style-workflow` | [`skills/academic-figure-style-workflow/SKILL.md`](skills/academic-figure-style-workflow/SKILL.md) | 出版级中英文学术矢量示意图（可编辑 SVG）及算法流程图/技术路线图（`.drawio`）绘制规范，涵盖低饱和彩图与纯灰度双版本、`Times New Roman` + 宋体混排、物理几何严谨性、交付前审计与配对命名规则。 |
+| `ctgu-beamer-ppt` | [`skills/ctgu-beamer-ppt/SKILL.md`](skills/ctgu-beamer-ppt/SKILL.md) | 支持三峡大学极简深海青蓝 LaTeX Beamer 模板及 PowerPoint `.pptx` 严格视觉复刻，统一课题组学术表达风格。 |
 
 ## 如何使用
 
@@ -25,6 +35,14 @@ CTGU-CHEN-SB/
 - **普通对话式 AI（网页版 Gemini / ChatGPT / Claude / DeepSeek 等）**
   1. 下载对应的 `SKILL.md` 作为附件发给 AI，或
   2. 复制 `SKILL.md` 全文粘贴到平台的「项目指令 / 自定义指令 / 系统提示词」中，并在任务前说明“请按该规范执行”。
+
+### `templates/ctgu-beamer-ppt/` 模板使用说明
+
+- **LaTeX / Beamer 用户（XeLaTeX 编译）**
+  1. 使用 `templates/ctgu-beamer-ppt/` 目录下的 `main.tex`、`ctgu_teal_theme.sty` 与 `figs/ctgu_logo.png`。
+  2. 请使用 **XeLaTeX** 编译（建议执行两次 `xelatex main.tex` 以确保目录、交叉引用与页码正确生成）。
+- **非 LaTeX 用户（PowerPoint 复刻）**
+  可直接借助 `skills/ctgu-beamer-ppt/SKILL.md` 规范，使用 PowerPoint `.pptx` 进行严格视觉复刻（无需本地安装 LaTeX 环境），并配合 `figs/ctgu_logo.png` 保持与深海青蓝 Beamer 模板一致的课题组学术表达风格。
 
 ## 共享与维护约定
 
